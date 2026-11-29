@@ -4,9 +4,9 @@
 
 ## Now
 - **Phase:** 0 — Python for Data Engineering
-- **Week:** 1  ·  **Day:** 5 done (Tue 24 Nov). Next session = Saturday drill (data detective: duplicate, missing amount and negative amount in a list of orders). If he runs `/today` on Wed 25 or Thu 26 Nov, offer to start the Sat drill early or run W1 review
-- **Streak:** 2 days  ·  **Longest streak:** 2
-- **Open thread:** short warm-up: in `x = d["a"]` vs `d["b"] = 5`, which is a read and which is a write, and which can raise KeyError? What is `city_counts` if `orders = []`? Then the drill
+- **Week:** 1  ·  **Day:** Sunday review done (29 Nov, quiz 6/8). Next session = `.get()` check, then the Saturday detective drill (skipped, offer before Week 2) or start Week 2 (functions)
+- **Streak:** 1 day (29 Nov; broke after 24 Nov)  ·  **Longest streak:** 2
+- **Open thread:** `.get()` three-case check: missing key, key holding `None`, key with a value. What comes back, and is the dict changed? Add a blank-page task (no example, no hint) at the start of each day
 - **Note (15 Nov 2026):** curriculum restructured to be Python-first with a simpler teaching
   style. The environment/tooling week moved to Week 7.
 
@@ -42,6 +42,7 @@
 - `if`/`else` inside a loop asks the question again for every row; a counter starts at 0 before the loop; `>` leaves out the boundary value (an order of exactly ₹1,000 is not "above 1,000")
 - Counting per group: `counts[k] = counts.get(k, 0) + 1` (read the old count or 0, add 1, write it back) ≈ `GROUP BY k, COUNT(*)`; the grain changes from one order to one city
 - `d["k"]` raises KeyError when missing (read); a key holding `None` is kept and counted silently (silent bad data); an empty list doesn't crash, it gives `₹0.00` and `{}`
+- Rounding half to even is solid (2, 4, 4 correct on 24 Nov and 29 Nov); counting per group (`counts.get(k, 0) + 1`) correct with a new field (29 Nov)
 - CI basics: `ci.yml` runs on `git push`; `ruff check` finds rule breaks, `ruff format` rewrites style; `uv` and `ruff` are programs, not libraries
 
 ## Weak spots (revisit in Sunday quizzes)
@@ -49,11 +50,13 @@
   and on rounding (Python rounds halves to even: 4250.5 gives 4,250, 4251.5 gives 4,252)
 - Silent bad data: `qty = 0` or a negative price runs without any error. Empty list also not yet considered
   (`min([])` raises ValueError; the average divides by zero)
-- Dict read vs write: `d["k"]` (read) raises KeyError if missing; `d["k"] = v` (write) creates the key and never raises KeyError. Wrong on D3 and D4; correct in the D5 warm-up, but on D5 he again thought `city = o["city"]` could create a key. Rule: a dict on the right of `=` is a read, on the left is a write. Re-test in the next warm-up and the Sunday quiz
-- Rounding: now correct (2, 4, 4 on D4 warm-up); re-check in the Sunday quiz
+- Dict read vs write (correct in the 29 Nov warm-up and Q7): `d["k"]` (read) raises KeyError if missing; `d["k"] = v` (write) creates the key and never raises KeyError. Wrong on D3 and D4; correct in the D5 warm-up, but on D5 he again thought `city = o["city"]` could create a key. Rule: a dict on the right of `=` is a read, on the left is a write. Re-test in the next warm-up and the Sunday quiz
+- Rounding: correct on D4 and in the 29 Nov quiz; treat as owned
 - "Loop over the list, not the dict": said "dictionary" first on D4, and "list of dictionaries" / "traverse through dictionary" on D5. `o` is one dict; the loop is over the list
-- Empty list: he guessed "fail?" on D5 (it doesn't crash; it gives zero results), then missed it again in the 24 Nov quiz (Q4: thought `min([])` returns 0; it raises `ValueError`). Quiet for a sum loop, loud for `min` and for an average. Re-check in the Saturday drill and Sunday quiz
-- Counting per group `counts.get(k, 0) + 1`: needed a second explanation (tally sheet); re-test with a different field in the Sunday quiz
+- Empty list: he guessed "fail?" on D5 (it doesn't crash; it gives zero results), then missed it again in the 24 Nov quiz (Q4: thought `min([])` returns 0; it raises `ValueError`). Quiet for a sum loop, loud for `min` and for an average. Missed again 29 Nov (Q1: thought `sum([])` raises). `sum([])` gives 0; `min`/`max` raise ValueError; an average raises ZeroDivisionError. Re-check in Week 2
+- Counting per group: correct with a different field on 29 Nov; treat as owned
+- `.get()`: never raises and never stores. On 29 Nov he thought `o.get("amount", 0)` adds the key (quiz Q8) and that `.get` throws an error when the key is missing. The default is used only when the key is missing; a key holding `None` returns `None`. He asked for short, simple explanations. Re-test with the three-case check
+- Blank page: can build a dict with an example in front of him, but gets stuck with no hint. Start each day with a blank-page task
 - Run `uv run ruff format . && uv run ruff check .` before committing (D3 CI failed on E501 and format)
 - A slice returns a list, so it can't be formatted with `:,.2f` directly (loops on W1 D4 fix this)
 - Finishing the last 10% (D1: unused `gst`; D2: unformatted slice line). Improving: he checked against the checklist on D2
